@@ -98,6 +98,7 @@ Seluruh GET handler menggunakan deklarasi `export const dynamic = "force-dynamic
   - **Safe Floating Badges**: Penyesuaian koordinat (-top-1.5, -bottom-1.5) dengan backdrop-blur, live pulsing dot pada badge "Open to Work", dan skala tipografi adaptif.
   - **Rhythm & Vertical Space Optimization**: Mengurangi padding vertikal berlebih pada mobile (`pt-20 pb-12`, container `gap-8 pt-2 pb-6`) sehingga judul, bio, dan tombol CTA terlihat proporsional di atas layar lipat (above the fold).
   - **GPU Accelerated Glow Aura**: Penambahan `will-change-transform` pada animated gradient ring untuk performa 60-120fps di perangkat mobile.
+- [x] **Programmatic ATS-Optimized Bilingual CV Engine**: Pipeline pembuatan CV dwibahasa (EN/ID) otomatis berbasis Python ReportLab + PyPDF dengan paginasi tepat 2 halaman, palet warna Slate Executive, semantic anchor hyperlinks, serta eliminasi duplikasi header section pada Halaman 2.
 
 ---
 
@@ -124,3 +125,23 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
    Gunakan `$env:NODE_TLS_REJECT_UNAUTHORIZED=0;` sebelum menjalankan script Node.js lokal yang terhubung ke Supabase pooler.
 4. **Anti-Caching pada API Next.js**:
    Selalu tambahkan `export const dynamic = "force-dynamic";` di seluruh handler route API dan sertakan `{ cache: "no-store" }` pada fetch client-side admin.
+
+---
+
+## 7. 📄 Executive CV & ATS Resume Pipeline
+
+- **Universal Skill**: `executive-cv-builder` (`~/.gemini/config/skills/executive-cv-builder/SKILL.md`)
+- **Generator Script**: [`scripts/build_cv.py`](file:///d:/porto/my-portofolio/scripts/build_cv.py)
+- **Source Texts**:
+  - English: [`cv_text.txt`](file:///d:/porto/my-portofolio/cv_text.txt)
+  - Indonesian: [`cv_text_id.txt`](file:///d:/porto/my-portofolio/cv_text_id.txt)
+- **Output Targets**:
+  - English: [`public/cv-en.pdf`](file:///d:/porto/my-portofolio/public/cv-en.pdf)
+  - Indonesian: [`public/cv-id.pdf`](file:///d:/porto/my-portofolio/public/cv-id.pdf)
+- **Page Budget**: Strictly 2 pages per language (Letter size: 612x792 pt, margins 42pt left/right, 34pt top/bottom)
+- **Primary Tech Stack**: Python 3.11+, ReportLab 5.0.1, PyPDF 6.19.0
+- **Runbook**:
+  ```bash
+  # Compile both EN & ID PDFs and verify 2-page constraint
+  python scripts/build_cv.py
+  ```

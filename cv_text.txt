@@ -1,48 +1,63 @@
-FAHRUR ROZI K — Fullstack, Backend & Applied AI Engineer
-Central Java, Indonesia (GMT+7) • Open to Remote / Relocation
-+62 895-3801-46029 • rfahrur6045@gmail.com • https://www.linkedin.com/in/fahrur-rozi-k-336b04164 • https://github.com/rfahur11 • https://fr-portofolio.netlify.app/
+FAHRUR ROZI K — Fullstack & Applied AI Engineer
+Central Java, Indonesia (GMT+7) • +62 895-3801-46029 • rfahrur6045@gmail.com
+LinkedIn: https://www.linkedin.com/in/fahrur-rozi-k-336b04164 • GitHub: https://github.com/rfahur11 • Portfolio: https://fr-portofolio.netlify.app/ • Open to Remote / Relocation
 
-SUMMARY
-Fullstack, Backend & Applied AI Engineer with ~2.5 years of experience architecting anti-hallucination Hybrid RAG systems (DuckDB & ChromaDB), real-time MLOps/Computer Vision platforms (YOLO26 & ONNX FP16), high-throughput backend services (Go/Fiber), and enterprise ERP/POS systems (Next.js, Electron). Proven track record in resolving critical API rate-limit bottlenecks, engineering resilient asynchronous order-ingestion pipelines, and deploying edge ML models to production.
+PROFESSIONAL SUMMARY
+Fullstack & Applied AI Engineer with 2.5+ years of production experience building high-throughput services (Go/Fiber, Next.js) and deployed ML systems (Hybrid RAG, Computer Vision/YOLO, MLOps). Strong background in analytical database querying (DuckDB, PostgreSQL), asynchronous event-driven pipelines, and resolving real-world API rate limits and multi-channel data synchronization challenges.
 
 WORK EXPERIENCE
 Fullstack Developer (Jan 2024 – Present)
 PT Bharata International Pharmaceutical — Central Java, Indonesia
-• API Rate-Limit Optimization: Resolved critical Shopee Open API rate-limiting failures, restoring 100% order sync stability under active vendor code freeze.
-• Idempotent Ingestion Pipeline: Engineered asynchronous order-ingestion pipeline for multi-marketplace channels with retry backoff and dead-letter queue recovery.
-• API Governance & SLA: Established API contract standards—including request versioning, error taxonomy, and automated test gates across vendor teams.
-• Internal Financial & ERP Modules: Built enterprise financial modules in Java & React, automating cash flow tracking and administrative efficiency.
-• Applied ML & Computer Vision Deployment: Trained and deployed a Computer Vision model for automated skin analysis in R&D product workflows.
+• API Rate-Limit Optimization: Resolved critical third-party marketplace API rate-limiting by refactoring synchronous polling into an asynchronous worker queue, restoring 100% order synchronization uptime under active vendor code freezes.
+• Idempotent Ingestion Pipeline: Designed an asynchronous multi-channel ingestion pipeline with exponential retry backoff and dead-letter queues, processing marketplace orders reliably without duplicate ledger entries.
+• API Governance & Contract Standards: Standardized internal API specifications, OpenAPI documentation, and automated regression test gates adopted across external vendor integrations.
+• Financial & ERP Systems: Developed enterprise financial modules in Java and React, automating daily cash flow reconciliation and multi-warehouse inventory tracking.
+• Applied ML Deployment: Implemented and deployed a Computer Vision inference service for automated quality inspection and skin analysis in R&D workflows.
 
 IT Systems Specialist (Jul 2022 – Oct 2022)
 Bantarsari Public Health Center — Central Java, Indonesia
-• Clinical Workflow Automation: Developed an Excel VBA system boosting staff productivity by 30%.
-• Public Portal Modernization: Modernized public health service portal increasing community engagement by 20%.
+• Workflow Automation: Developed an automated patient data and reporting tool using Excel VBA, cutting daily administrative processing time by 30%.
+• Public Portal Modernization: Modernized the community healthcare information portal, improving accessibility for 5,000+ local residents.
 
 FEATURED PROJECTS
-1. Marketplace Intelligence System (Hybrid RAG) (2026)
-Tech Stack: Python, DuckDB (OLAP Engine), ChromaDB (Vector Store), Gradio 6.x, Google Gemini API, Pytest, Docker
-Enterprise-grade Executive Assistant & Anti-Hallucination Hybrid RAG for multi-channel e-commerce intelligence (Tokopedia, Shopee, TikTok Shop, Lazada). Resolves LLM numerical hallucinations via a two-pronged architecture: Deterministic SQL via DuckDB in-memory OLAP engine with autonomous self-correction loop, and Qualitative semantic search via ChromaDB vector store. 100% test pass evaluation suite. Live on Hugging Face Spaces.
+1. Marketplace Intelligence System — Hybrid RAG & Analytics (2026)
+Live Demo: https://huggingface.co/spaces/rfahrur6045/rag-marketplace-intelligence
+GitHub: https://github.com/rfahur11/rag-marketplace
+Stack: Python, DuckDB, ChromaDB, Gradio 6.x, Google Gemini API, Pytest, Docker
+• Designed a dual-path RAG architecture that eliminates LLM numerical hallucinations by routing quantitative business queries to DuckDB OLAP SQL and qualitative queries to ChromaDB vector search.
+• Built an autonomous self-correction loop for text-to-SQL generation with a semantic metric layer and automated query validation.
+• Evaluated against deterministic multi-channel e-commerce sales benchmarks with 100% test pass rate; deployed live on Hugging Face Spaces.
 
-2. VisionOps Guard – Real-Time Industrial PPE Safety & CVOps Platform (2026)
-Tech Stack: Python, Ultralytics YOLO26, ONNX Runtime FP16, FastAPI, Streamlit, MLflow, Prometheus, Grafana, Docker, DVC, GitHub Actions CI/CD
-Enterprise Computer Vision & MLOps platform automating industrial PPE compliance monitoring (hardhats, safety vests, gloves, boots) with sub-15ms inference latency using Ultralytics YOLO26 quantized to ONNX FP16 (4.96 MB model), 5-container observability stack (Prometheus, Grafana, MLflow), and automated GitHub Actions CI/CD deployment.
+2. VisionOps Guard — Industrial Safety & CVOps Platform (2026)
+Live Demo: https://rfahrur6045-mlops-final-copy.hf.space
+GitHub: https://github.com/rfahur11/visionops-guard
+Stack: Python, Ultralytics YOLO26, ONNX Runtime FP16, FastAPI, Streamlit, MLflow, Prometheus, Grafana, Docker, DVC
+• Developed an end-to-end industrial PPE safety monitoring system detecting protective equipment (hardhats, vests, gloves) with sub-15ms inference latency.
+• Quantized YOLO26 to ONNX FP16, reducing model size to 4.96 MB for lightweight CPU and containerized edge execution.
+• Deployed a 5-container observability stack with Prometheus, Grafana, and MLflow for live latency monitoring, data drift tracking, and model lineage.
 
-3. LarisAI – Smart POS & AI Stock Prediction Platform (2026)
-Tech Stack: Electron, Next.js, React, TypeScript, Go (Fiber), Python (AI/ML), MongoDB / SQL
-Architected a cross-platform Smart Point of Sale (POS) system (Web & Electron Desktop App) with integrated AI/ML predictive stock forecasting and automated marketing recommendations.
+3. LarisAI & Weboz Ecosystem — Smart POS & Commercial Studio (2026)
+Showcase: https://weboz.my.id/larisai
+Weboz: https://weboz.my.id
+GitHub: https://github.com/rfahur11/weboz
+Stack: Electron, Next.js 16 (App Router), React, TypeScript, Go (Fiber), Python, SQLite, PostgreSQL, n8n, Docker
+• Built a cross-platform Smart POS application (Web & Electron) for retail cashiers featuring offline-first SQLite resilience and local data sync.
+• Integrated predictive AI/ML inventory restocking models to forecast reorder thresholds and prevent stockouts.
+• Connected with Weboz commercial web studio, orchestrating n8n automated workflows, Puppeteer lead scraping, and real-time Telegram bot alerts.
 
-4. Enterprise Resource Planning (ERP) & Data Integration (2024 – 2026)
-Tech Stack: Go (Fiber), Next.js, React, Java, MongoDB, Webhooks, REST API
-Developed internal ERP modules automating inventory management, multi-currency financial reporting, and high-throughput Webhook gateways.
+4. Enterprise ERP & Data Integration — Financial & Multi-Marketplace Gateway (2024–2026)
+GitHub Profile: https://github.com/rfahur11
+Stack: Go (Fiber), Next.js, React, Java, MongoDB, PostgreSQL, Webhooks, REST API
+• Engineered high-throughput webhook ingestion gateways handling concurrent marketplace order events with deduplication and transactional integrity.
+• Developed multi-currency ledger and inventory synchronization services linking warehouse databases with central marketplace channels.
 
 EDUCATION & CREDENTIALS
 • Universitas Pendidikan Indonesia (UPI): B.Ed. in Educational Systems & Information Technology (2020 – 2024 | GPA: 3.58 / 4.00)
-• Bangkit Academy (Google, Tokopedia, GoTo, Traveloka): Machine Learning Graduate (2024 | Score: 85/100)
-• Binar Academy & Dicoding Academy: Fullstack Web Development & MLOps Graduate (2023 | Score: 87/100 - Top Graduate)
+• Bangkit Academy (Google, Tokopedia, GoTo, Traveloka): Machine Learning Graduate (MSIB Kemendikbud 2024 | Final Score: 85/100)
+• Binar Academy & Dicoding Academy: Fullstack Web Development & MLOps Graduate (Kampus Merdeka Batch 4 2023 | Score: 87/100 - Top Graduate)
 
 TECHNICAL SKILLS & CERTIFICATIONS
 • Languages: Go (Golang), TypeScript, JavaScript, Python, Java, SQL, HTML/CSS
-• Frameworks & Tools: Next.js, React.js, Fiber, Electron, Node.js, Express, REST APIs, Webhooks, FastAPI, Gradio 6.x
-• Databases & AI/ML: MongoDB, PostgreSQL, MySQL, DuckDB, ChromaDB, Hybrid RAG, Text-to-SQL, TensorFlow, PyTorch, YOLO26, ONNX Runtime FP16, Computer Vision, MLOps, MLflow, Prometheus, Grafana, DVC, Docker, Git
-• Certifications: Dev Certified for Machine Learning with TensorFlow (DCML) | MikroTik MTCNA | Google IT Automation with Python | PTESOL English Certified
+• Frameworks & Runtimes: Next.js, React, Go Fiber, Electron, FastAPI, Gradio 6.x, Node.js, Express, Docker, REST APIs, Webhooks
+• Databases & AI/ML: DuckDB, PostgreSQL, MySQL, MongoDB, SQLite, ChromaDB, Hybrid RAG, Text-to-SQL, YOLO26, ONNX Runtime FP16, Computer Vision, MLOps, MLflow, Prometheus, Grafana, DVC
+• Certifications: Dev Certified for Machine Learning with TensorFlow (DCML) | MikroTik MTCNA | Google IT Automation with Python | PTESOL Certified

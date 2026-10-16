@@ -1,0 +1,63 @@
+FAHRUR ROZI K — Fullstack & Applied AI Engineer
+Jawa Tengah, Indonesia (GMT+7) • +62 895-3801-46029 • rfahrur6045@gmail.com
+LinkedIn: https://www.linkedin.com/in/fahrur-rozi-k-336b04164 • GitHub: https://github.com/rfahur11 • Portofolio: https://fr-portofolio.netlify.app/ • Terbuka untuk Remote / Relokasi
+
+RINGKASAN PROFESIONAL
+Fullstack & Applied AI Engineer dengan pengalaman produksi lebih dari 2.5 tahun dalam membangun backend berkinerja tinggi (Go/Fiber, Next.js) serta solusi applied AI (Hybrid RAG, Computer Vision/YOLO, MLOps). Berpengalaman kuat dalam query database analitik (DuckDB, PostgreSQL), pipeline event-driven asinkronus, serta pemecahan masalah rate-limiting API dan sinkronisasi data multi-channel e-commerce.
+
+PENGALAMAN KERJA
+Fullstack Developer (Jan 2024 – Sekarang)
+PT Bharata International Pharmaceutical — Jawa Tengah, Indonesia
+• Optimasi Rate-Limit API: Menyelesaikan kegagalan kritis rate-limiting pada third-party marketplace API melalui refactor polling sinkronus menjadi asynchronous worker queue, memulihkan stabilitas sinkronisasi order 100% saat vendor code freeze.
+• Pipeline Ingestion Idempotent: Merancang pipeline order-ingestion asinkronus multi-channel dengan mekanisme exponential backoff dan dead-letter queue, memproses order marketplace tanpa risiko duplikasi pencatatan.
+• Tata Kelola & Standar API: Menetapkan standar spesifikasi API internal, dokumentasi OpenAPI, dan automated regression test gate yang diadopsi lintas integrasi tim vendor eksternal.
+• Sistem Finansial & ERP: Mengembangkan modul finansial enterprise menggunakan Java dan React, mengotomatisasi rekonsiliasi arus kas harian dan pelacakan stok multi-gudang.
+• Deployment Applied ML: Menerapkan dan mendeploy layanan inferensi Computer Vision untuk inspeksi kualitas otomatis dan analisis kulit pada alur kerja R&D.
+
+IT Systems Specialist (Jul 2022 – Okt 2022)
+Puskesmas Bantarsari — Jawa Tengah, Indonesia
+• Otomasi Alur Kerja: Mengembangkan sistem pelaporan dan data pasien terotomatisasi menggunakan Excel VBA, memangkas waktu pemrosesan administrasi harian sebesar 30%.
+• Modernisasi Portal Publik: Memodernisasi portal informasi layanan kesehatan masyarakat, meningkatkan aksesibilitas bagi lebih dari 5.000 warga setempat.
+
+PROYEK UNGGULAN
+1. Marketplace Intelligence System — Hybrid RAG & Analytics (2026)
+Live Demo: https://huggingface.co/spaces/rfahrur6045/rag-marketplace-intelligence
+GitHub: https://github.com/rfahur11/rag-marketplace
+Stack: Python, DuckDB, ChromaDB, Gradio 6.x, Google Gemini API, Pytest, Docker
+• Merancang arsitektur dual-path RAG yang mengeliminasi halusinasi numerik LLM dengan mengarahkan query bisnis kuantitatif ke DuckDB OLAP SQL dan query kualitatif ke vector search ChromaDB.
+• Mengembangkan autonomous self-correction loop untuk text-to-SQL dengan semantic metric layer dan validasi query otomatis.
+• Diuji menggunakan benchmark penjualan e-commerce multi-channel deterministik dengan kelulusan test suite 100%; aktif di Hugging Face Spaces.
+
+2. VisionOps Guard — Industrial Safety & CVOps Platform (2026)
+Live Demo: https://rfahrur6045-mlops-final-copy.hf.space
+GitHub: https://github.com/rfahur11/visionops-guard
+Stack: Python, Ultralytics YOLO26, ONNX Runtime FP16, FastAPI, Streamlit, MLflow, Prometheus, Grafana, Docker, DVC
+• Mengembangkan sistem pemantauan keselamatan kerja (APD/K3) industri yang mendeteksi helm, rompi, dan sarung tangan dengan latensi inferensi sub-15ms.
+• Menguantisasi model YOLO26 ke format ONNX FP16, memperkecil ukuran model menjadi 4.96 MB untuk eksekusi CPU dan kontainer edge berdaya rendah.
+• Menerapkan stack observability 5 kontainer dengan Prometheus, Grafana, dan MLflow untuk pemantauan latensi real-time, data drift, dan pelacakan lineage model.
+
+3. LarisAI & Weboz Ecosystem — Smart POS & Studio Komersial (2026)
+Showcase: https://weboz.my.id/larisai
+Weboz: https://weboz.my.id
+GitHub: https://github.com/rfahur11/weboz
+Stack: Electron, Next.js 16 (App Router), React, TypeScript, Go (Fiber), Python, SQLite, PostgreSQL, n8n, Docker
+• Membangun aplikasi Smart POS cross-platform (Web & Electron) untuk kasir ritel dengan resiliensi offline-first SQLite dan sinkronisasi data lokal.
+• Mengintegrasikan model prediktif AI/ML untuk memproyeksikan batas restock barang dan mencegah kehabisan stok inventaris.
+• Terhubung dengan studio web Weboz, mengorkestrasikan alur kerja otomatis n8n, scraping prospek Puppeteer, serta notifikasi prospek bot Telegram real-time.
+
+4. Enterprise ERP & Integrasi Data — Gateway Finansial & Multi-Marketplace (2024–2026)
+Profil GitHub: https://github.com/rfahur11
+Stack: Go (Fiber), Next.js, React, Java, MongoDB, PostgreSQL, Webhooks, REST API
+• Membangun gateway penerima webhook berkinerja tinggi yang menangani event pesanan marketplace konkuren dengan deduplikasi dan integritas transaksi.
+• Mengembangkan layanan pembukuan multi-mata uang dan sinkronisasi inventaris yang menghubungkan database gudang dengan channel marketplace pusat.
+
+PENDIDIKAN & KREDENSIAL
+• Universitas Pendidikan Indonesia (UPI): S.Pd. Sistem & Teknologi Informasi (2020 – 2024 | IPK: 3.58 / 4.00)
+• Bangkit Academy (Google, Tokopedia, GoTo, Traveloka): Lulusan Machine Learning (MSIB Kemendikbud 2024 | Nilai Akhir: 85/100)
+• Binar Academy & Dicoding Academy: Lulusan Fullstack Web Development & MLOps (Kampus Merdeka Batch 4 2023 | Nilai: 87/100 - Top Graduate)
+
+KEAHLIAN TEKNIS & SERTIFIKASI
+• Bahasa Pemrograman: Go (Golang), TypeScript, JavaScript, Python, Java, SQL, HTML/CSS
+• Framework & Runtimes: Next.js, React, Go Fiber, Electron, FastAPI, Gradio 6.x, Node.js, Express, Docker, REST APIs, Webhooks
+• Database & AI/ML: DuckDB, PostgreSQL, MySQL, MongoDB, SQLite, ChromaDB, Hybrid RAG, Text-to-SQL, YOLO26, ONNX Runtime FP16, Computer Vision, MLOps, MLflow, Prometheus, Grafana, DVC
+• Sertifikasi: Dev Certified for Machine Learning with TensorFlow (DCML) | MikroTik MTCNA | Google IT Automation with Python | PTESOL Certified
