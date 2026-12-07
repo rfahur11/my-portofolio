@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Mail, ArrowUp, Heart } from "lucide-react";
-import { GithubIcon as Github, LinkedinIcon as Linkedin, WhatsappIcon, XIcon, MediumIcon } from "../icons";
+import { SOCIAL_ICON_MAP, WebsiteIcon } from "../icons";
 import { useLanguage } from "@/lib/LanguageContext";
 
 const Footer = () => {
@@ -16,30 +16,28 @@ const Footer = () => {
     { href: "#contact", label: language === "id" ? "Kontak" : "Contact" },
   ];
 
-  const socialLinks = [
-    { icon: Github, href: "https://github.com/rfahur11", label: "GitHub" },
-    {
-      icon: Linkedin,
-      href: "https://www.linkedin.com/in/fahrur-rozi-k-336b04164/",
-      label: "LinkedIn",
-    },
-    {
-      icon: WhatsappIcon,
-      href: "https://wa.me/62895380146029",
-      label: "WhatsApp",
-    },
-    {
-      icon: XIcon,
-      href: "https://x.com/FahrurR41870299",
-      label: "X",
-    },
-    {
-      icon: MediumIcon,
-      href: "https://medium.com/@rfahrur6045",
-      label: "Medium",
-    },
-    { icon: Mail, href: "mailto:rfahrur6045@gmail.com", label: "Email" },
-  ];
+  const [socialLinks, setSocialLinks] = useState([]);
+  const [socialLoading, setSocialLoading] = useState(true);
+  const [socialError, setSocialError] = useState("");
+
+  const fetchSocialLinks = useCallback(async () => {
+    setSocialLoading(true);
+    setSocialError("");
+    try {
+      const res = await fetch("/api/social-links", { cache: "no-store" });
+      if (!res.ok) throw new Error("Failed to load social links");
+      const data = await res.json();
+      setSocialLinks(Array.isArray(data) ? data.filter((item) => item.isActive !== false) : []);
+    } catch (err) {
+      setSocialError(err.message);
+    } finally {
+      setSocialLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchSocialLinks();
+  }, [fetchSocialLinks]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -90,19 +88,41 @@ const Footer = () => {
             <h4 className="text-sm font-semibold text-[var(--text-primary)] uppercase tracking-wider mb-4">
               {language === "id" ? "Hubungi Saya" : "Connect"}
             </h4>
-            <div className="flex gap-3 mb-6">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="p-2.5 rounded-lg glass text-[var(--text-muted)] hover:text-accent-blue transition-all duration-300 hover:scale-110"
+            <div className="flex flex-wrap gap-3 mb-6">
+              {socialLoading ? (
+                <span className="text-xs text-[var(--text-muted)]">Loading...</span>
+              ) : socialError ? (
+                <button
+                  type="button"
+                  onClick={fetchSocialLinks}
+                  className="text-xs text-accent-rose hover:underline"
                 >
-                  <social.icon size={18} />
-                </a>
-              ))}
+                  Failed to load links. Retry
+                </button>
+              ) : (
+                socialLinks.map((social) => {
+                  const IconComponent = SOCIAL_ICON_MAP[social.platform] || WebsiteIcon;
+                  return (
+                    <a
+                      key={social.id}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      className="p-2.5 rounded-lg glass text-[var(--text-muted)] hover:text-accent-blue transition-all duration-300 hover:scale-110"
+                    >
+                      <IconComponent size={18} />
+                    </a>
+                  );
+                })
+              )}
+              <a
+                href="mailto:rfahrur6045@gmail.com"
+                aria-label="Email"
+                className="p-2.5 rounded-lg glass text-[var(--text-muted)] hover:text-accent-blue transition-all duration-300 hover:scale-110"
+              >
+                <Mail size={18} />
+              </a>
             </div>
 
             <button

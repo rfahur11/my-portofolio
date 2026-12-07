@@ -18,8 +18,36 @@ import {
   CheckCircle,
   Eye,
   Settings,
+  Share2,
+  ArrowUp,
+  ArrowDown,
+  Power,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  SOCIAL_PLATFORMS,
+  GithubIcon,
+  LinkedinIcon,
+  WhatsappIcon,
+  XIcon,
+  MediumIcon,
+  InstagramIcon,
+  YoutubeIcon,
+  TiktokIcon,
+  WebsiteIcon,
+} from "@/app/components/icons";
+
+const SOCIAL_ICON_MAP = {
+  github: GithubIcon,
+  linkedin: LinkedinIcon,
+  whatsapp: WhatsappIcon,
+  x: XIcon,
+  medium: MediumIcon,
+  instagram: InstagramIcon,
+  youtube: YoutubeIcon,
+  tiktok: TiktokIcon,
+  website: WebsiteIcon,
+};
 
 const compressImage = (file, maxWidth = 800, maxHeight = 800, quality = 0.8) => {
   return new Promise((resolve) => {
@@ -74,6 +102,7 @@ export default function AdminDashboard() {
   const [projects, setProjects] = useState([]);
   const [experiences, setExperiences] = useState([]);
   const [skills, setSkills] = useState([]);
+  const [socialLinks, setSocialLinks] = useState([]);
   const [messages, setMessages] = useState([]);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -107,6 +136,12 @@ export default function AdminDashboard() {
     name: "",
     level: 80,
     category: "Frontend",
+  });
+  const [socialForm, setSocialForm] = useState({
+    platform: "github",
+    label: "GitHub",
+    url: "",
+    isActive: true,
   });
 
   const [editingId, setEditingId] = useState(null);
@@ -154,18 +189,20 @@ export default function AdminDashboard() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [projRes, expRes, skillRes, msgRes, setRes] = await Promise.all([
+      const [projRes, expRes, skillRes, msgRes, setRes, socialRes] = await Promise.all([
         fetch("/api/projects", { cache: "no-store" }),
         fetch("/api/experiences", { cache: "no-store" }),
         fetch("/api/skills", { cache: "no-store" }),
         fetch("/api/contact", { cache: "no-store" }),
         fetch("/api/settings?key=avatarUrl", { cache: "no-store" }),
+        fetch("/api/social-links", { cache: "no-store" }),
       ]);
 
       if (projRes.ok) setProjects(await projRes.json());
       if (expRes.ok) setExperiences(await expRes.json());
       if (skillRes.ok) setSkills(await skillRes.json());
       if (msgRes.ok) setMessages(await msgRes.json());
+      if (socialRes.ok) setSocialLinks(await socialRes.json());
       if (setRes.ok) {
         const val = await setRes.json();
         if (val && val.value) setAvatarUrl(val.value);
@@ -367,6 +404,99 @@ export default function AdminDashboard() {
       showToast("Skill deleted.");
       fetchData();
     } catch (err) {
+      showToast(err.message, "error");
+    }
+  };
+
+  // --- CRUD Social Links ---
+  const saveSocialLink = async (e) => {
+    e.preventDefault();
+    try {
+      const method = editingId ? "PUT" : "POST";
+      const url = editingId ? `/api/social-links/${editingId}` : "/api/social-links";
+
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(socialForm),
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save social link");
+
+      showToast("Social link saved!");
+      if (Array.isArray(data.items)) setSocialLinks(data.items);
+      else fetchData();
+      resetSocialForm();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  };
+
+  const resetSocialForm = () => {
+    setSocialForm({ platform: "github", label: "GitHub", url: "", isActive: true });
+    setEditingId(null);
+  };
+
+  const editSocialLink = (item) => {
+    setEditingId(item.id);
+    setSocialForm({
+      platform: item.platform,
+      label: item.label,
+      url: item.url,
+      isActive: item.isActive !== false,
+    });
+  };
+
+  const toggleSocialLink = async (item) => {
+    try {
+      const res = await fetch(`/api/social-links/${item.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isActive: item.isActive === false }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update status");
+      if (Array.isArray(data.items)) setSocialLinks(data.items);
+      showToast(`Social link ${item.isActive === false ? "enabled" : "disabled"}.`);
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  };
+
+  const moveSocialLink = async (index, direction) => {
+    const targetIndex = index + direction;
+    if (targetIndex < 0 || targetIndex >= socialLinks.length) return;
+
+    const reordered = [...socialLinks];
+    const [moved] = reordered.splice(index, 1);
+    reordered.splice(targetIndex, 0, moved);
+
+    const orders = reordered.map((item, idx) => ({ id: item.id, order: idx + 1 }));
+    try {
+      const res = await fetch("/api/social-links", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orders }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to reorder links");
+      setSocialLinks(data);
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  };
+
+  const deleteSocialLink = async (id) => {
+    if (!confirm("Are you sure you want to delete this social link?")) return;
+    try {
+      const res = await fetch(`/api/social-links/${id}`, { method: "DELETE" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Delete failed");
+      if (Array.isArray(data.items)) setSocialLinks(data.items);
+      showToast("Social link deleted.");
+    } catch (err) {
+      showToast(err.message, "error");
     }
   };
   const openMessage = async (msg) => {
@@ -436,6 +566,7 @@ export default function AdminDashboard() {
               { id: "projects", label: "Projects", icon: FolderKanban },
               { id: "experience", label: "Experience", icon: Briefcase },
               { id: "skills", label: "Skills", icon: GraduationCap },
+              { id: "social", label: "Social Media", icon: Share2 },
               { id: "messages", label: "Messages", icon: Mail, count: messages.filter(m => !m.is_read).length },
               { id: "settings", label: "Settings", icon: Settings },
             ].map((tab) => (
@@ -969,6 +1100,211 @@ export default function AdminDashboard() {
                           </div>
                         );
                       })}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* --- SOCIAL MEDIA TAB --- */}
+              {activeTab === "social" && (
+                <div>
+                  <h1 className="text-2xl font-heading font-bold text-[var(--text-primary)] mb-8">
+                    Social Media Management
+                  </h1>
+
+                  <div className="grid lg:grid-cols-3 gap-8">
+                    {/* Add / Edit Social Link Form */}
+                    <div className="glass-card p-6 h-fit">
+                      <h3 className="font-heading font-semibold text-base text-[var(--text-primary)] mb-4">
+                        {editingId ? "Edit Social Link" : "Add Social Link"}
+                      </h3>
+                      <form onSubmit={saveSocialLink} className="space-y-4">
+                        <div>
+                          <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+                            Platform
+                          </label>
+                          <select
+                            value={socialForm.platform}
+                            onChange={(e) => {
+                              const nextPlatform = e.target.value;
+                              const meta = SOCIAL_PLATFORMS.find((p) => p.id === nextPlatform);
+                              setSocialForm({
+                                ...socialForm,
+                                platform: nextPlatform,
+                                label: editingId ? socialForm.label : (meta?.label || nextPlatform),
+                              });
+                            }}
+                            className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-accent-blue"
+                          >
+                            {SOCIAL_PLATFORMS.map((p) => (
+                              <option key={p.id} value={p.id}>
+                                {p.label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+                            Display Label
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={socialForm.label}
+                            onChange={(e) => setSocialForm({ ...socialForm, label: e.target.value })}
+                            placeholder="e.g. GitHub"
+                            className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-accent-blue"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+                            Profile / Target URL
+                          </label>
+                          <input
+                            type="url"
+                            required
+                            value={socialForm.url}
+                            onChange={(e) => setSocialForm({ ...socialForm, url: e.target.value })}
+                            placeholder={
+                              SOCIAL_PLATFORMS.find((p) => p.id === socialForm.platform)?.placeholder ||
+                              "https://..."
+                            }
+                            className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-color)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-accent-blue"
+                          />
+                        </div>
+
+                        <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer select-none">
+                          <input
+                            type="checkbox"
+                            checked={socialForm.isActive}
+                            onChange={(e) => setSocialForm({ ...socialForm, isActive: e.target.checked })}
+                            className="rounded border-[var(--border-color)] accent-accent-blue"
+                          />
+                          Visible on public portfolio
+                        </label>
+
+                        <div className="flex gap-2">
+                          <button
+                            type="submit"
+                            className="flex-1 py-2.5 px-4 rounded-lg bg-accent-blue text-white text-xs font-medium hover:bg-accent-blue/90 flex items-center justify-center gap-1.5"
+                          >
+                            {editingId ? <Save size={14} /> : <Plus size={14} />}
+                            {editingId ? "Update Link" : "Add Link"}
+                          </button>
+                          {editingId && (
+                            <button
+                              type="button"
+                              onClick={resetSocialForm}
+                              className="px-3 py-2.5 rounded-lg bg-[var(--bg-secondary)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                            >
+                              Cancel
+                            </button>
+                          )}
+                        </div>
+                      </form>
+                    </div>
+
+                    {/* Social Links List */}
+                    <div className="lg:col-span-2 space-y-3">
+                      {socialLinks.length === 0 ? (
+                        <div className="glass-card p-8 text-center text-xs text-[var(--text-muted)]">
+                          No social media links configured yet.
+                        </div>
+                      ) : (
+                        socialLinks.map((item, idx) => {
+                          const IconComponent = SOCIAL_ICON_MAP[item.platform] || WebsiteIcon;
+                          const isActive = item.isActive !== false;
+                          return (
+                            <div
+                              key={item.id}
+                              className={`glass-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-opacity ${
+                                isActive ? "opacity-100" : "opacity-60"
+                              }`}
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <div className="p-2.5 rounded-xl bg-[var(--bg-secondary)] text-[var(--text-primary)] shrink-0">
+                                  <IconComponent size={18} />
+                                </div>
+                                <div className="min-w-0">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-sm font-semibold text-[var(--text-primary)] truncate">
+                                      {item.label}
+                                    </span>
+                                    <span
+                                      className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
+                                        isActive
+                                          ? "bg-accent-emerald/15 text-accent-emerald"
+                                          : "bg-[var(--bg-secondary)] text-[var(--text-muted)]"
+                                      }`}
+                                    >
+                                      {isActive ? "Active" : "Hidden"}
+                                    </span>
+                                  </div>
+                                  <a
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-xs text-[var(--text-muted)] hover:text-accent-blue truncate block"
+                                  >
+                                    {item.url}
+                                  </a>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() => moveSocialLink(idx, -1)}
+                                  disabled={idx === 0}
+                                  title="Move up"
+                                  className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] disabled:opacity-30"
+                                >
+                                  <ArrowUp size={14} />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => moveSocialLink(idx, 1)}
+                                  disabled={idx === socialLinks.length - 1}
+                                  title="Move down"
+                                  className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] disabled:opacity-30"
+                                >
+                                  <ArrowDown size={14} />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => toggleSocialLink(item)}
+                                  title={isActive ? "Hide link" : "Show link"}
+                                  className={`p-1.5 rounded-lg transition-colors ${
+                                    isActive
+                                      ? "text-accent-emerald hover:bg-accent-emerald/10"
+                                      : "text-[var(--text-muted)] hover:bg-[var(--bg-secondary)]"
+                                  }`}
+                                >
+                                  <Power size={14} />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => editSocialLink(item)}
+                                  title="Edit"
+                                  className="p-1.5 rounded-lg text-accent-blue hover:bg-accent-blue/10 transition-colors"
+                                >
+                                  <Edit2 size={14} />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => deleteSocialLink(item.id)}
+                                  title="Delete"
+                                  className="p-1.5 rounded-lg text-accent-rose hover:bg-accent-rose/10 transition-colors"
+                                >
+                                  <Trash2 size={14} />
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
                     </div>
                   </div>
                 </div>

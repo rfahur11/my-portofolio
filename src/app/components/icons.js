@@ -69,3 +69,107 @@ export const MediumIcon = ({ size = 24, className = "", ...props }) => (
     <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42s-3.38-2.88-3.38-6.42 1.51-6.42 3.38-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
   </svg>
 );
+
+export const InstagramIcon = ({ size = 24, className = "", ...props }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    {...props}
+  >
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
+
+export const YoutubeIcon = ({ size = 24, className = "", ...props }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    {...props}
+  >
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+  </svg>
+);
+
+export const TiktokIcon = ({ size = 24, className = "", ...props }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    {...props}
+  >
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+  </svg>
+);
+
+export const WebsiteIcon = ({ size = 24, className = "", ...props }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    {...props}
+  >
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+    <path d="M2 12h20" />
+  </svg>
+);
+
+export const SOCIAL_PLATFORMS = [
+  { id: "github", label: "GitHub", placeholder: "https://github.com/username" },
+  { id: "linkedin", label: "LinkedIn", placeholder: "https://www.linkedin.com/in/username/" },
+  { id: "whatsapp", label: "WhatsApp", placeholder: "https://wa.me/628xxxxxxxxxx" },
+  { id: "x", label: "X (Twitter)", placeholder: "https://x.com/username" },
+  { id: "medium", label: "Medium", placeholder: "https://medium.com/@username" },
+  { id: "instagram", label: "Instagram", placeholder: "https://instagram.com/username" },
+  { id: "youtube", label: "YouTube", placeholder: "https://youtube.com/@username" },
+  { id: "tiktok", label: "TikTok", placeholder: "https://tiktok.com/@username" },
+  { id: "website", label: "Website", placeholder: "https://example.com" },
+];
+
+export const SOCIAL_ICON_MAP = {
+  github: GithubIcon,
+  linkedin: LinkedinIcon,
+  whatsapp: WhatsappIcon,
+  x: XIcon,
+  medium: MediumIcon,
+  instagram: InstagramIcon,
+  youtube: YoutubeIcon,
+  tiktok: TiktokIcon,
+  website: WebsiteIcon,
+};
+
+export const SOCIAL_HOVER_COLORS = {
+  github: "hover:bg-gray-800 hover:text-white dark:hover:bg-white dark:hover:text-gray-900",
+  linkedin: "hover:bg-[#0077B5] hover:text-white",
+  whatsapp: "hover:bg-[#25D366] hover:text-white",
+  x: "hover:bg-gray-800 hover:text-white",
+  medium: "hover:bg-[#12100E] hover:text-white",
+  instagram: "hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:text-white",
+  youtube: "hover:bg-[#FF0000] hover:text-white",
+  tiktok: "hover:bg-gray-900 hover:text-white",
+  website: "hover:bg-accent-blue hover:text-white",
+};

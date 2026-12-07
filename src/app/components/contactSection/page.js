@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useInView } from "framer-motion";
 import {
   Mail,
@@ -10,7 +10,7 @@ import {
   CheckCircle,
   Loader2,
 } from "lucide-react";
-import { GithubIcon as Github, LinkedinIcon as Linkedin, WhatsappIcon, XIcon, MediumIcon } from "../icons";
+import { SOCIAL_ICON_MAP, SOCIAL_HOVER_COLORS, WebsiteIcon } from "../icons";
 import { useLanguage } from "@/lib/LanguageContext";
 
 const ContactSection = () => {
@@ -43,44 +43,29 @@ const ContactSection = () => {
     },
   ];
 
-  const socialLinks = [
-    {
-      icon: Github,
-      href: "https://github.com/rfahur11",
-      label: "GitHub",
-      hoverColor: "hover:bg-gray-800 hover:text-white dark:hover:bg-white dark:hover:text-gray-900",
-    },
-    {
-      icon: Linkedin,
-      href: "https://www.linkedin.com/in/fahrur-rozi-k-336b04164/",
-      label: "LinkedIn",
-      hoverColor: "hover:bg-[#0077B5] hover:text-white",
-    },
-    {
-      icon: WhatsappIcon,
-      href: "https://wa.me/62895380146029",
-      label: "WhatsApp",
-      hoverColor: "hover:bg-[#25D366] hover:text-white",
-    },
-    {
-      icon: XIcon,
-      href: "https://x.com/FahrurR41870299",
-      label: "X",
-      hoverColor: "hover:bg-gray-800 hover:text-white",
-    },
-    {
-      icon: MediumIcon,
-      href: "https://medium.com/@rfahrur6045",
-      label: "Medium",
-      hoverColor: "hover:bg-[#12100E] hover:text-white",
-    },
-    {
-      icon: Mail,
-      href: "mailto:rfahrur6045@gmail.com",
-      label: "Email",
-      hoverColor: "hover:bg-accent-rose hover:text-white",
-    },
-  ];
+  const [socialLinks, setSocialLinks] = useState([]);
+  const [socialLoading, setSocialLoading] = useState(true);
+  const [socialError, setSocialError] = useState("");
+
+  const fetchSocialLinks = useCallback(async () => {
+    setSocialLoading(true);
+    setSocialError("");
+    try {
+      const res = await fetch("/api/social-links", { cache: "no-store" });
+      if (!res.ok) throw new Error("Failed to load social links");
+      const data = await res.json();
+      setSocialLinks(Array.isArray(data) ? data.filter((item) => item.isActive !== false) : []);
+    } catch (err) {
+      setSocialError(err.message);
+    } finally {
+      setSocialLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchSocialLinks();
+  }, [fetchSocialLinks]);
+
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [formData, setFormData] = useState({
@@ -206,19 +191,42 @@ const ContactSection = () => {
               <p className="text-sm text-[var(--text-muted)] mb-3">
                 Follow me on
               </p>
-              <div className="flex gap-3">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className={`p-3 rounded-xl glass text-[var(--text-muted)] transition-all duration-300 hover:scale-110 ${social.hoverColor}`}
+              <div className="flex flex-wrap gap-3">
+                {socialLoading ? (
+                  <span className="text-xs text-[var(--text-muted)]">Loading...</span>
+                ) : socialError ? (
+                  <button
+                    type="button"
+                    onClick={fetchSocialLinks}
+                    className="text-xs text-accent-rose hover:underline"
                   >
-                    <social.icon size={20} />
-                  </a>
-                ))}
+                    Failed to load social links. Retry
+                  </button>
+                ) : (
+                  socialLinks.map((social) => {
+                    const IconComponent = SOCIAL_ICON_MAP[social.platform] || WebsiteIcon;
+                    const hoverColor = SOCIAL_HOVER_COLORS[social.platform] || SOCIAL_HOVER_COLORS.website;
+                    return (
+                      <a
+                        key={social.id}
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        className={`p-3 rounded-xl glass text-[var(--text-muted)] transition-all duration-300 hover:scale-110 ${hoverColor}`}
+                      >
+                        <IconComponent size={20} />
+                      </a>
+                    );
+                  })
+                )}
+                <a
+                  href="mailto:rfahrur6045@gmail.com"
+                  aria-label="Email"
+                  className="p-3 rounded-xl glass text-[var(--text-muted)] transition-all duration-300 hover:scale-110 hover:bg-accent-rose hover:text-white"
+                >
+                  <Mail size={20} />
+                </a>
               </div>
             </motion.div>
           </motion.div>

@@ -41,7 +41,7 @@
    - Skema: `id` (PK), `name`, `email`, `subject`, `message`, `read` (boolean), `createdAt` (timestamp).
 5. **`settings`**:
    - Skema: `id` (PK), `key` (text, unique), `value` (text).
-   - *Active Keys*: `avatarUrl`.
+   - *Active Keys*: `avatarUrl`, `social_links` (JSON array konfigurasi sosial media).
 
 ---
 
@@ -60,6 +60,8 @@ Seluruh GET handler menggunakan deklarasi `export const dynamic = "force-dynamic
 | `GET/POST` | `/api/contact` | Mengambil pesan admin & submit formulir | `force-dynamic` | N/A |
 | `GET/PUT/DEL` | `/api/contact/[id]` | Mark as read (`read: true`) & hapus pesan | `force-dynamic` | `await params` ✅ |
 | `GET/POST` | `/api/settings` | Mengambil & mengupdate setting (avatarUrl, dll.) | `force-dynamic` | N/A |
+| `GET/POST/PUT` | `/api/social-links` | Mengambil, menambah, & reorder link sosial media | `force-dynamic` | N/A |
+| `PUT/DEL` | `/api/social-links/[id]` | Update, toggle aktif, & hapus link sosial media | `force-dynamic` | `await params` ✅ |
 | `POST` | `/api/upload` | Upload & kompresi gambar (Sharp, max 1MB) | `force-dynamic` | N/A |
 | `POST` | `/api/auth/login` | Login admin session cookie (`rfahrur6045@gmail.com`) | `force-dynamic` | N/A |
 | `GET` | `/api/auth/status` | Verifikasi status login admin | `force-dynamic` | N/A |
@@ -98,6 +100,10 @@ Seluruh GET handler menggunakan deklarasi `export const dynamic = "force-dynamic
   - **Safe Floating Badges**: Penyesuaian koordinat (-top-1.5, -bottom-1.5) dengan backdrop-blur, live pulsing dot pada badge "Open to Work", dan skala tipografi adaptif.
   - **Rhythm & Vertical Space Optimization**: Mengurangi padding vertikal berlebih pada mobile (`pt-20 pb-12`, container `gap-8 pt-2 pb-6`) sehingga judul, bio, dan tombol CTA terlihat proporsional di atas layar lipat (above the fold).
   - **GPU Accelerated Glow Aura**: Penambahan `will-change-transform` pada animated gradient ring untuk performa 60-120fps di perangkat mobile.
+- [x] **Manajemen Sosial Media (CMS & Public Dynamic)**:
+  - Tab **Social Media** di `/admin` (`src/app/admin/page.js`) dengan CRUD lengkap, pilihan 9 platform (`github`, `linkedin`, `whatsapp`, `x`, `medium`, `instagram`, `youtube`, `tiktok`, `website`), toggle visibilitas (`isActive`), dan tombol reorder atas/bawah.
+  - Endpoint `/api/social-links` dan `/api/social-links/[id]` (`force-dynamic` + `await params`) tersimpan di `settings` (`key = "social_links"`) sehingga langsung kompatibel dengan Supabase production tanpa migrasi SQL tambahan.
+  - `ContactSection` dan `Footer` mengambil data sosial media aktif secara dinamis dari `/api/social-links`.
 - [x] **Programmatic ATS-Optimized Bilingual CV Engine**: Pipeline pembuatan CV dwibahasa (EN/ID) otomatis berbasis Python ReportLab + PyPDF dengan paginasi tepat 2 halaman, palet warna Slate Executive, semantic anchor hyperlinks, serta eliminasi duplikasi header section pada Halaman 2.
 
 ---
