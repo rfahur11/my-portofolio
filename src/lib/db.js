@@ -159,7 +159,8 @@ const saveLocalData = (data) => {
 export const getItems = async (table) => {
   if (isSupabaseConfigured) {
     const { data, error } = await supabase.from(table).select("*").order("id", { ascending: true });
-    if (!error) return data;
+    if (error) throw new Error(`Supabase read failed (${table}): ${error.message}`);
+    return data;
   }
   const local = loadLocalData();
   return local[table] || [];
@@ -167,8 +168,12 @@ export const getItems = async (table) => {
 
 export const insertItem = async (table, item) => {
   if (isSupabaseConfigured) {
-    const { data, error } = await supabase.from(table).insert([item]).select();
-    if (!error) return data[0];
+    const cleanItem = Object.fromEntries(
+      Object.entries(item).filter(([, v]) => v !== undefined)
+    );
+    const { data, error } = await supabase.from(table).insert([cleanItem]).select();
+    if (error) throw new Error(`Supabase insert failed (${table}): ${error.message}`);
+    return data[0];
   }
   const local = loadLocalData();
   const newItem = { ...item, id: Date.now() };
@@ -182,7 +187,8 @@ export const updateItem = async (table, id, item) => {
   const finalId = isNaN(numericId) || String(id).trim() === "" ? id : numericId;
   if (isSupabaseConfigured) {
     const { data, error } = await supabase.from(table).update(item).eq("id", finalId).select();
-    if (!error) return data[0];
+    if (error) throw new Error(`Supabase update failed (${table}): ${error.message}`);
+    return data[0];
   }
   const local = loadLocalData();
   local[table] = (local[table] || []).map((x) => (x.id === finalId ? { ...x, ...item } : x));
@@ -195,7 +201,8 @@ export const deleteItem = async (table, id) => {
   const finalId = isNaN(numericId) || String(id).trim() === "" ? id : numericId;
   if (isSupabaseConfigured) {
     const { error } = await supabase.from(table).delete().eq("id", finalId);
-    if (!error) return true;
+    if (error) throw new Error(`Supabase delete failed (${table}): ${error.message}`);
+    return true;
   }
   const local = loadLocalData();
   local[table] = (local[table] || []).filter((x) => x.id !== finalId);
@@ -215,9 +222,8 @@ export const updateSetting = async (key, value) => {
   if (found) {
     return await updateItem("settings", found.id, { key, value });
   } else {
-    // Generate simple numeric id for mock if needed, Supabase handles serial ids
-    const tempId = isSupabaseConfigured ? undefined : Date.now();
-    return await insertItem("settings", { id: tempId, key, value });
+    const payload = isSupabaseConfigured ? { key, value } : { id: Date.now(), key, value };
+    return await insertItem("settings", payload);
   }
 };
 
